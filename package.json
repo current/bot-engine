@@ -1,0 +1,13 @@
+{
+  "name": "bot-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Procedural SVG bot avatar and animation engine.",
+  "main": "./src/bot-engine.js",
+  "exports": {
+    ".": "./src/bot-engine.js"
+  },
+  "scripts": {
+    "dev": "python3 -m http.server 4180 --bind 127.0.0.1"
+  }
+}
