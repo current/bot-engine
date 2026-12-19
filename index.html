@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bot-engine</title>
+    <link rel="stylesheet" href="./demo/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-mark" id="brandMark"></span>
+        <span class="topbar-title">bot-engine</span>
+        <span class="topbar-badge">28 shapes · 53 states · 9 expressions</span>
+      </div>
+      <nav class="topbar-nav">
+        <a class="nav-link" href="#stage">Stage</a>
+        <a class="nav-link" href="#states">States (53)</a>
+        <a class="nav-link" href="#shapes">Shapes (28)</a>
+        <a class="nav-link" href="#expressions">Expressions</a>
+        <a class="nav-link" href="#groups">Groups</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="btnRandomize">Randomize</button>
+        <button type="button" class="btn btn-sm" id="themeToggle">Dark</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-grid" id="stage">
+        <div class="stage-card">
+          <div class="stage-ambient" id="stageAmbient"></div>
+
+          <div class="stage-header">
+            <div class="stage-meta">
+              <span class="meta-pill">shape: <strong id="metaShape">blob</strong></span>
+              <span class="meta-pill">state: <strong id="metaState">idle</strong></span>
+              <span class="meta-pill">color: <strong id="metaColor">blue</strong></span>
+            </div>
+            <div class="control-row">
+              <button type="button" class="btn btn-sm" id="btnPlayPause">Pause</button>
+              <button type="button" class="btn btn-sm" id="btnMorphParade">Morph Parade</button>
+            </div>
+          </div>
+
+          <div class="stage-canvas-area">
+            <div class="hero-bot-wrapper" id="heroBotWrapper" title="Click to bounce, double-click to celebrate">
+              <div id="heroBotMount"></div>
+              <div class="zzz-overlay" id="zzzOverlay" aria-hidden="true">
+                <span class="zzz-char">z</span>
+                <span class="zzz-char">z</span>
+                <span class="zzz-char">Z</span>
+              </div>
+            </div>
+            <div class="hero-bot-hint" id="heroHint">
+              Hover to perk · Click to bounce · Double-click to celebrate
+            </div>
+          </div>
+
+          <div class="stage-composer-wrap">
+            <form class="composer-box" id="composerForm">
+              <input
+                type="text"
+                class="composer-input"
+                id="composerInput"
+                placeholder="Type to attract gaze, press Enter to run a turn lifecycle"
+                autocomplete="off"
+              />
+              <span class="composer-status" id="composerStatus"></span>
+              <button type="submit" class="btn btn-sm btn-primary">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <aside class="panel-card">
+          <div class="control-group">
+            <div class="control-label">
+              <span>Colors (11)</span>
+            </div>
+            <div class="swatch-row" id="swatchRow"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Pokes</span>
+            </div>
+            <div class="control-row">
+              <button type="button" class="btn btn-sm" id="btnBounce">Bounce</button>
+              <button type="button" class="btn btn-sm" id="btnSpin">Spin</button>
+              <button type="button" class="btn btn-sm" id="btnDoubleSpin">Celebrate (2x Spin)</button>
+              <button type="button" class="btn btn-sm" id="btnNod">Nod</button>
+              <button type="button" class="btn btn-sm" id="btnBlink">Blink</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Look direction</span>
+            </div>
+            <div class="control-row">
+              <button type="button" class="btn btn-sm" id="look-left">Left</button>
+              <button type="button" class="btn btn-sm" id="look-up">Up</button>
+              <button type="button" class="btn btn-sm" id="look-center">Center</button>
+              <button type="button" class="btn btn-sm" id="look-down">Down</button>
+              <button type="button" class="btn btn-sm" id="look-right">Right</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Wrappers</span>
+            </div>
+            <div class="control-row">
+              <button type="button" class="btn btn-sm" id="btnEnter">Enter Tilt</button>
+              <button type="button" class="btn btn-sm" id="btnError">Error Shake</button>
+              <button type="button" class="btn btn-sm" id="btnSleepZzz">Sleep Zzz</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Behavior</span>
+            </div>
+            <div class="control-row">
+              <button type="button" class="btn btn-sm" id="btnFollowPointer">Follow Cursor</button>
+              <button type="button" class="btn btn-sm" id="btnSpringGaze">Spring Gaze</button>
+              <button type="button" class="btn btn-sm" id="btnEmphasized">Emphasized</button>
+              <button type="button" class="btn btn-sm" id="btnEyeMode">Solid Eyes</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Size</span>
+              <span id="sizeValue">180px</span>
+            </div>
+            <div class="slider-row">
+              <span>36px</span>
+              <input type="range" id="sizeSlider" min="36" max="240" step="4" value="180" />
+              <span>240px</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="states">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">States</h2>
+            <p class="section-sub">
+              53 keyframe and morph animations grouped by category. Click any card to inspect it on the stage.
+            </p>
+          </div>
+          <div class="tabs" id="stateTabs"></div>
+        </div>
+        <div class="states-grid" id="statesGrid"></div>
+      </section>
+
+      <section class="section" id="shapes">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Shapes</h2>
+            <p class="section-sub">
+              25 core silhouettes and 3 seasonal shapes. Clicking morphs the stage avatar with spring physics.
+            </p>
+          </div>
+        </div>
+        <div class="shapes-grid" id="shapesGrid"></div>
+      </section>
+
+      <section class="section" id="expressions">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Expressions</h2>
+            <p class="section-sub">
+              9 eye shapes projected in 3D. Toggle "Through Blink" to transition through an eyelid close.
+            </p>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-sm" id="btnThroughBlink">Through Blink</button>
+          </div>
+        </div>
+        <div class="expressions-grid" id="expressionsGrid"></div>
+      </section>
+
+      <section class="section" id="groups">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Groups</h2>
+            <p class="section-sub">
+              2-, 3-, and 4-bot cluster layouts.
+            </p>
+          </div>
+        </div>
+        <div class="group-showcase" id="groupShowcase"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./demo/app.js"></script>
+  </body>
+</html>

@@ -2,15 +2,21 @@
 
 Procedural SVG avatar engine for animated bot marks. It runs in the browser with no runtime dependencies and renders 28 shapes, 53 motion states, and 9 eye expressions using spring physics and 3D eye projection.
 
+![Animated bot states](assets/bots.gif)
+
+Live demo: [current.github.io/bot-engine](https://current.github.io/bot-engine/)
+
 ## Demo
 
-Serve the repository root over HTTP so ES modules load:
+[![bot-engine demo](assets/preview.png)](https://current.github.io/bot-engine/)
+
+To run it locally, serve the repository root over HTTP so ES modules load:
 
 ```bash
 npm run dev
 ```
 
-Open `http://127.0.0.1:4180/demo/`.
+Open `http://127.0.0.1:4180/`.
 
 ## Usage
 
@@ -62,4 +68,5 @@ const detach = bot.attach({ host, canvas });
 ## Files
 
 - `src/bot-engine.js`: core geometry, spring simulation, state clips, and SVG DOM patcher.
-- `demo/`: interactive browser page covering every shape, state, expression, color, and group layout.
+- `index.html` and `demo/`: interactive browser page covering every shape, state, expression, color, and group layout.
+- `assets/`: README preview image and animated GIF.
